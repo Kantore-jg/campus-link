@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusLink - Connecter votre université</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+        }
+
+        .logo {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .tagline {
+            text-align: center;
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn.secondary {
+            background: linear-gradient(45deg, #764ba2, #667eea);
+        }
+
+        .btn.danger {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .file-upload {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        .file-upload input[type="file"] {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .file-upload-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .file-upload-btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .profile-pic {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 12px;
+            overflow: hidden;
+        }
+
+        .profile-pic img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-pic.large {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 20px auto;
+        }
+
+        .post {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #667eea;
+        }
+
+        .post.admin {
+            border-left-color: #ff6b6b;
+            background: linear-gradient(135deg, #fff5f5 0%, #fff 100%);
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .post-info h4 {
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .post-meta {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .post-content {
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .post-media {
+            margin: 15px 0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .post-media img,
+        .post-media video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .post-media video {
+            max-height: 400px;
+        }
+
+        .post-actions {
+            display: flex;
+            gap: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            color: #666;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .action-btn:hover {
+            background: #f8f9fa;
+            color: #667eea;
+        }
+
+        .action-btn.liked {
+            color: #ff6b6b;
+        }
+
+        .user-info {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .user-info h3 {
+            margin-bottom: 10px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            margin: 2px;
+        }
+
+        .admin-panel {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .notification {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        .notification.show {
+            display: block;
+        }
+
+        .notification.error {
+            background: #f8d7da;
+            border-color: #f5c6cb;
+            color: #721c24;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .comments-section {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .comment {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 8px;
+            margin: 8px 0;
+            font-size: 0.9em;
+        }
+
+        .comment-author {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .media-preview {
+            display: flex;
+            gap: 10px;
+            margin: 10px 0;
+            flex-wrap: wrap;
+        }
+
+        .media-preview-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            max-width: 150px;
+        }
+
+        .media-preview-item img,
+        .media-preview-item video {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+        }
+
+        .remove-media {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(255, 107, 107, 0.9);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .profile-section {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .profile-edit-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .nav-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 200px;
+            }
+
+            .media-preview {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">🎓 CampusLink</div>
+            <div class="tagline">Connectez votre université - Partagez, Communiquez, Grandissez ensemble</div>
+
+            <div class="nav-buttons" id="navButtons">
+                <button class="btn" onclick="showSection('login')">Se connecter</button>
+                <button class="btn secondary" onclick="showSection('register')">S'inscrire</button>
+                <button class="btn" onclick="showSection('about')">À propos</button>
+            </div>
+        </div>
+
+        <!-- Notification -->
+        <div id="notification" class="notification"></div>
+
+        <!-- Section de connexion -->
+        <div id="login" class="section">
+            <h2>Se connecter à CampusLink</h2>
+            <form onsubmit="login(event)">
+                <div class="form-group">
+                    <label for="loginEmail">Email universitaire:</label>
+                    <input type="email" id="loginEmail" name="email" required
+                           placeholder="votre.nom@universite.edu">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Mot de passe:</label>
+                    <input type="password" id="loginPassword" name="password" required>
+                </div>
+                <button type="submit" class="btn">Se connecter</button>
+            </form>
+        </div>
+
+        <!-- Section d'inscription -->
+        <div id="register" class="section">
+            <h2>Créer un compte CampusLink</h2>
+            <form onsubmit="register(event)">
+                <div class="form-group">
+                    <label for="profilePicture">Photo de profil:</label>
+                    <div class="file-upload">
+                        <input type="file" id="profilePicture" accept="image/*" onchange="previewProfilePic(event)">
+                        <div class="file-upload-btn">📷 Choisir une photo</div>
+                    </div>
+                    <div id="profilePreview" style="text-align: center; margin-top: 15px;"></div>
+                </div>
+                <div class="form-group">
+                    <label for="fullName">Nom complet:</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email universitaire:</label>
+                    <input type="email" id="email" name="email" required
+                           placeholder="votre.nom@universite.edu">
+                </div>
+                <div class="form-group">
+                    <label for="password">Mot de passe:</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <div class="form-group">
+                    <label for="faculty">Faculté:</label>
+                    <select id="faculty" name="faculty" required>
+                        <option value="">Choisissez votre faculté</option>
+                        <option value="sciences">Sciences</option>
+                        <option value="lettres">Lettres et Sciences Humaines</option>
+                        <option value="medecine">Médecine</option>
+                        <option value="ingenierie">Ingénierie</option>
+                        <option value="economie">Économie et Gestion</option>
+                        <option value="droit">Droit</option>
+                        <option value="education">Sciences de l'Éducation</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="level">Niveau d'études:</label>
+                    <select id="level" name="level" required>
+                        <option value="">Choisissez votre niveau</option>
+                        <option value="l1">Licence 1</option>
+                        <option value="l2">Licence 2</option>
+                        <option value="l3">Licence 3</option>
+                        <option value="m1">Master 1</option>
+                        <option value="m2">Master 2</option>
+                        <option value="doctorat">Doctorat</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="skills">Compétences (séparées par des virgules):</label>
+                    <input type="text" id="skills" name="skills"
+                           placeholder="Programmation, Design, Langues, etc.">
+                </div>
+                <div class="form-group">
+                    <label for="userType">Type d'utilisateur:</label>
+                    <select id="userType" name="userType" required>
+                        <option value="student">Étudiant</option>
+                        <option value="admin">Administrateur</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn">Créer le compte</button>
+            </form>
+        </div>
+
+        <!-- Section À propos -->
+        <div id="about" class="section">
+            <h2>À propos de CampusLink</h2>
+            <p style="line-height: 1.8; margin-bottom: 20px;">
+                <strong>CampusLink</strong> est la plateforme sociale dédiée à votre université,
+                conçue pour résoudre les problèmes de communication entre étudiants et administration académique.
+            </p>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number">🎯</div>
+                    <h4>Communication Directe</h4>
+                    <p>Connectez-vous directement avec vos camarades et l'administration</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">💡</div>
+                    <h4>Partage d'Opportunités</h4>
+                    <p>Découvrez et partagez des opportunités académiques et professionnelles</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">🔔</div>
+                    <h4>Notifications Intelligentes</h4>
+                    <p>Restez informé des publications importantes par email</p>
+                </div>
+            </div>
+
+            <h3>Fonctionnalités principales:</h3>
+            <ul style="margin: 20px 0; line-height: 2;">
+                <li>✨ Profils personnalisés avec photos et compétences</li>
+                <li>📝 Publications avec support photos et vidéos</li>
+                <li>👥 Interaction entre étudiants et administration</li>
+                <li>🎓 Panneau d'administration pour les annonces officielles</li>
+                <li>📧 Notifications par email pour les contenus pertinents</li>
+                <li>❤️ Système de likes et commentaires</li>
+            </ul>
+        </div>
+
+        <!-- Tableau de bord principal -->
+        <div id="dashboard" class="section">
+            <!-- Informations utilisateur -->
+            <div id="userInfo" class="user-info">
+                <div id="userProfilePic" class="profile-pic large"></div>
+                <h3 id="userName">Bienvenue!</h3>
+                <div id="userDetails"></div>
+            </div>
+
+            <!-- Panneau admin (uniquement pour les admins) -->
+            <div id="adminPanel" class="admin-panel" style="display: none;">
+                <h3>🛡️ Panneau d'Administration</h3>
+                <p>Vos publications seront visibles par tous les étudiants avec une priorité élevée.</p>
+            </div>
+
+            <!-- Formulaire de nouvelle publication -->
+            <div style="background: white; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);">
+                <h3>✍️ Nouvelle publication</h3>
+                <form onsubmit="createPost(event)">
+                    <div class="form-group">
+                        <textarea id="postContent" name="content" rows="4"
+                                placeholder="Que voulez-vous partager avec votre communauté universitaire?" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Ajouter des médias:</label>
+                        <div class="file-upload">
+                            <input type="file" id="postMedia" accept="image/*,video/*" multiple onchange="previewPostMedia(event)">
+                            <div class="file-upload-btn">📎 Ajouter photos/vidéos</div>
+                        </div>
+                        <div id="mediaPreview" class="media-preview"></div>
+                    </div>
+                    <button type="submit" class="btn">Publier</button>
+                </form>
+            </div>
+
+            <!-- Fil d'actualités -->
+            <div id="postsContainer">
+                <div class="loading">Chargement des publications...</div>
+            </div>
+        </div>
+
+        <!-- Section Profil -->
+        <div id="profile" class="section">
+            <div class="profile-section">
+                <div class="profile-header">
+                    <div id="profilePagePic" class="profile-pic large"></div>
+                    <h2 id="profilePageName">Mon Profil</h2>
+                </div>
+
+                <div class="profile-edit-form">
+                    <form onsubmit="updateProfile(event)">
+                        <div class="form-group">
+                            <label>Photo de profil:</label>
+                            <div class="file-upload">
+                                <input type="file" id="updateProfilePic" accept="image/*" onchange="previewUpdatedProfilePic(event)">
+                                <div class="file-upload-btn">📷 Changer la photo</div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="updateFullName">Nom complet:</label>
+                            <input type="text" id="updateFullName" name="fullName">
+                        </div>
+                        <div class="form-group">
+                            <label for="updateSkills">Compétences:</label>
+                            <input type="text" id="updateSkills" name="skills">
+                        </div>
+                        <div class="form-group">
+                            <label for="updateBio">Biographie:</label>
+                            <textarea id="updateBio" name="bio" rows="3" placeholder="Parlez-nous de vous..."></textarea>
+                        </div>
+                        <button type="submit" class="btn">Mettre à jour</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales
+        let currentUser = null;
+        let posts = [];
+        let users = [];
+        let selectedPostMedia = [];
+
+        // Données d'exemple
+        const samplePosts = [
+            {
+                id: 1,
+                author: "Admin Université",
+                userType: "admin",
+                faculty: "Administration",
+                level: "admin",
+                profilePic: null,
+                content: "🎓 IMPORTANT: Les inscriptions pour les bourses d'études sont ouvertes jusqu'au 30 octobre. Consultez le bureau des affaires étudiantes pour plus d'informations.",
+                media: [],
+                timestamp: new Date(Date.now() - 2 * 60 * 60 * 1000),
+                likes: 45,
+                likedBy: [],
+                comments: [
+                    { author: "Marie Dubois", content: "Merci pour l'information!" },
+                    { author: "Jean Martin", content: "Où peut-on trouver les formulaires?" }
+                ]
+            },
+            {
+                id: 2,
+                author: "Sophie Laurent",
+                userType: "student",
+                faculty: "Ingénierie",
+                level: "Master 2",
+                profilePic: null,
+                content: "Salut tout le monde! Je recherche des partenaires pour un projet de développement d'application mobile. Si vous êtes intéressés par React Native et Node.js, contactez-moi! 🚀",
+                media: [],
+                timestamp: new Date(Date.now() - 4 * 60 * 60 * 1000),
+                likes: 12,
+                likedBy: [],
+                comments: [
+                    { author: "Alex Tech", content: "Je suis intéressé! J'ai de l'expérience en React Native." }
+                ]
+            },
+            {
+                id: 3,
+                author: "Thomas Moreau",
+                userType: "student",
+                faculty: "Économie",
+                level: "Licence 3",
+                profilePic: null,
+                content: "Est-ce que quelqu'un aurait des notes du cours d'économétrie de Pr. Bernard? J'ai manqué le cours de la semaine dernière. Merci d'avance! 📚",
+                media: [],
+                timestamp: new Date(Date.now() - 6 * 60 * 60 * 1000),
+                likes: 8,
+                likedBy: [],
+                comments: []
+            }
+        ];
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('about');
+            loadSampleData();
+        });
+
+        function loadSampleData() {
+            posts = [...samplePosts];
+        }
+
+        // Navigation entre les sections
+        function showSection(sectionId) {
+            // Cacher toutes les sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => section.classList.remove('active'));
+
+            // Afficher la section demandée
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+
+            // Charger les données spécifiques à la section
+            if (sectionId === 'profile' && currentUser) {
+                loadProfileData();
+            }
+        }
+
+        // Prévisualisation de la photo de profil (inscription)
+        function previewProfilePic(event) {
+            const file = event.target.files[0];
+            const preview = document.getElementById('profilePreview');
+
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.innerHTML = `<div class="profile-pic large"><img src="${e.target.result}" alt="Photo de profil"></div>`;
+                };
+                reader.readAsDataURL(file);
+            } else {
+                preview.innerHTML = '';
+            }
+        }
+
+        // Prévisualisation des médias pour publications
+        function previewPostMedia(event) {
+            const files = Array.from(event.target.files);
+            selectedPostMedia = [];
+            const preview = document.getElementById('mediaPreview');
+            preview.innerHTML = '';
+
+            files.forEach((file, index) => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    selectedPostMedia.push({
+                        file: file,
+                        url: e.target.result,
+                        type: file.type.startsWith('image/') ? 'image' : 'video'
+                    });
+
+                    const mediaItem = document.createElement('div');
+                    mediaItem.className = 'media-preview-item';
+
+                    if (file.type.startsWith('image/')) {
+                        mediaItem.innerHTML = `
+                            <img src="${e.target.result}" alt="Aperçu">
+                            <button type="button" class="remove-media" onclick="removeMediaItem(${index})">×</button>
+                        `;
+                    } else if (file.type.startsWith('video/')) {
+                        mediaItem.innerHTML = `
+                            <video src="${e.target.result}" muted></video>
+                            <button type="button" class="remove-media" onclick="removeMediaItem(${index})">×</button>
+                        `;
+                    }
+
+                    preview.appendChild(mediaItem);
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function removeMediaItem(index) {
+            selectedPostMedia.splice(index, 1);
+            document.getElementById('postMedia').value = '';
+            document.getElementById('mediaPreview').innerHTML = '';
+        }
+
+        // Prévisualisation photo de profil (mise à jour)
+        function previewUpdatedProfilePic(event) {
+            const file = event.target.files[0];
+            const profilePic = document.getElementById('profilePagePic');
+
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    profilePic.innerHTML = `<img src="${e.target.result}" alt="Photo de profil">`;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Gestion de l'inscription
+        function register(event) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            const userData = Object.fromEntries(formData);
+
+            // Gestion de la photo de profil
+            const profilePicFile = document.getElementById('profilePicture').files[0];
+            let profilePicUrl = null;
+
+            if (profilePicFile) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    profilePicUrl = e.target.result;
+                    completeRegistration(userData, profilePicUrl);
+                };
+                reader.readAsDataURL(profilePicFile);
+            } else {
+                completeRegistration(userData, null);
+            }
+        }
+
+        function completeRegistration(userData, profilePicUrl) {
+            users.push({
+                id: users.length + 1,
+                ...userData,
+                profilePic: profilePicUrl,
+                bio: '',
+                joinDate: new Date()
+            });
+
+            showNotification('Compte créé avec succès! Vous pouvez maintenant vous connecter.', 'success');
+            showSection('login');
+            document.getElementById('profilePicture').value = '';
+            document.getElementById('profilePreview').innerHTML = '';
+        }
+
+        // Gestion de la connexion
+        function login(event) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            const loginData = Object.fromEntries(formData);
+
+            // Simulation de connexion
+            const user = users.find(u => u.email === loginData.email);
+
+            if (user || loginData.email === 'admin@universite.edu') {
+                currentUser = user || {
+                    id: 999,
+                    fullName: 'Administrateur Principal',
+                    email: 'admin@universite.edu',
+                    userType: 'admin',
+                    faculty: 'Administration',
+                    level: 'admin',
+                    skills: 'Gestion, Communication',
+                    profilePic: null,
+                    bio: 'Administrateur principal de CampusLink'
+                };
+
+                showNotification('Connexion réussie! Bienvenue sur CampusLink.', 'success');
+                updateNavigation();
+                showDashboard();
+            } else {
+                showNotification('Email ou mot de passe incorrect.', 'error');
+            }
+        }
+
+        // Mise à jour de la navigation après connexion
+        function updateNavigation() {
+            const navButtons = document.getElementById('navButtons');
+            navButtons.innerHTML = `
+                <button class="btn" onclick="showSection('dashboard')">Tableau de bord</button>
+                <button class="btn secondary" onclick="showSection('profile')">Mon profil</button>
+                <button class="btn danger" onclick="logout()">Se déconnecter</button>
+            `;
+        }
+
+        // Affichage du tableau de bord
+        function showDashboard() {
+            showSection('dashboard');
+            updateUserInfo();
+            loadPosts();
+        }
+
+        // Mise à jour des informations utilisateur
+        function updateUserInfo() {
+            const userName = document.getElementById('userName');
+            const userDetails = document.getElementById('userDetails');
+            const adminPanel = document.getElementById('adminPanel');
+            const userProfilePic = document.getElementById('userProfilePic');
+
+            if (currentUser) {
+                userName.textContent = `Bienvenue, ${currentUser.fullName}!`;
+
+                // Photo de profil
+                if (currentUser.profilePic) {
+                    userProfilePic.innerHTML = `<img src="${currentUser.profilePic}" alt="Photo de profil">`;
+                } else {
+                    userProfilePic.innerHTML = currentUser.fullName.charAt(0).toUpperCase();
+                }
+
+                let detailsHTML = `
+                    <div style="margin-top: 10px;">
+                        <span class="badge">📧 ${currentUser.email}</span>
+                `;
+
+                if (currentUser.userType === 'admin') {
+                    detailsHTML += `<span class="badge">🛡️ Administrateur</span>`;
+                    adminPanel.style.display = 'block';
+                } else {
+                    detailsHTML += `
+                        <span class="badge">🎓 ${currentUser.faculty}</span>
+                        <span class="badge">📚 ${currentUser.level}</span>
+                    `;
+                    adminPanel.style.display = 'none';
+                }
+
+                if (currentUser.skills) {
+                    const skills = currentUser.skills.split(',');
+                    skills.forEach(skill => {
+                        detailsHTML += `<span class="badge">💡 ${skill.trim()}</span>`;
+                    });
+                }
+
+                if (currentUser.bio) {
+                    detailsHTML += `<br><p style="margin-top: 10px; font-style: italic;">"${currentUser.bio}"</p>`;
+                }
+
+                detailsHTML += '</div>';
+                userDetails.innerHTML = detailsHTML;
+            }
+        }
+
+        // Chargement des données du profil
+        function loadProfileData() {
+            if (!currentUser) return;
+
+            const profilePagePic = document.getElementById('profilePagePic');
+            const profilePageName = document.getElementById('profilePageName');
+            const updateFullName = document.getElementById('updateFullName');
+            const updateSkills = document.getElementById('updateSkills');
+            const updateBio = document.getElementById('updateBio');
+
+            profilePageName.textContent = currentUser.fullName;
+
+            if (currentUser.profilePic) {
+                profilePagePic.innerHTML = `<img src="${currentUser.profilePic}" alt="Photo de profil">`;
+            } else {
+                profilePagePic.innerHTML = currentUser.fullName.charAt(0).toUpperCase();
+            }
+
+            updateFullName.value = currentUser.fullName || '';
+            updateSkills.value = currentUser.skills || '';
+            updateBio.value = currentUser.bio || '';
+        }
+
+        // Mise à jour du profil
+        function updateProfile(event) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+
+            // Mise à jour des données texte
+            currentUser.fullName = formData.get('fullName') || currentUser.fullName;
+            currentUser.skills = formData.get('skills') || currentUser.skills;
+            currentUser.bio = formData.get('bio') || currentUser.bio;
+
+            // Gestion de la nouvelle photo de profil
+            const newProfilePic = document.getElementById('updateProfilePic').files[0];
+
+            if (newProfilePic) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    currentUser.profilePic = e.target.result;
+                    completeProfileUpdate();
+                };
+                reader.readAsDataURL(newProfilePic);
+            } else {
+                completeProfileUpdate();
+            }
+        }
+
+        function completeProfileUpdate() {
+            // Mettre à jour l'utilisateur dans la liste
+            const userIndex = users.findIndex(u => u.id === currentUser.id);
+            if (userIndex !== -1) {
+                users[userIndex] = { ...currentUser };
+            }
+
+            showNotification('Profil mis à jour avec succès!', 'success');
+            updateUserInfo();
+            loadProfileData();
+        }
+
+        // Chargement des publications
+        function loadPosts() {
+            const container = document.getElementById('postsContainer');
+
+            if (posts.length === 0) {
+                container.innerHTML = '<div class="loading">Aucune publication pour le moment.</div>';
+                return;
+            }
+
+            // Trier les posts par date (plus récents en premier)
+            const sortedPosts = posts.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+            container.innerHTML = sortedPosts.map(post => createPostHTML(post)).join('');
+        }
+
+        // Création HTML d'une publication
+        function createPostHTML(post) {
+            const isAdmin = post.userType === 'admin';
+            const timeAgo = getTimeAgo(post.timestamp);
+            const isLiked = post.likedBy && post.likedBy.includes(currentUser?.id);
+
+            let mediaHTML = '';
+            if (post.media && post.media.length > 0) {
+                mediaHTML = '<div class="post-media">';
+                post.media.forEach(media => {
+                    if (media.type === 'image') {
+                        mediaHTML += `<img src="${media.url}" alt="Image de publication" onclick="openMediaModal('${media.url}', 'image')">`;
+                    } else if (media.type === 'video') {
+                        mediaHTML += `<video src="${media.url}" controls></video>`;
+                    }
+                });
+                mediaHTML += '</div>';
+            }
+
+            return `
+                <div class="post ${isAdmin ? 'admin' : ''}">
+                    <div class="post-header">
+                        <div class="profile-pic">
+                            ${post.profilePic ? `<img src="${post.profilePic}" alt="Photo de profil">` : post.author.charAt(0).toUpperCase()}
+                        </div>
+                        <div class="post-info">
+                            <h4>${post.author} ${isAdmin ? '🛡️' : ''}</h4>
+                            <div class="post-meta">
+                                ${isAdmin ? 'Administration' : `${post.faculty} • ${post.level}`} • ${timeAgo}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="post-content">${post.content}</div>
+                    ${mediaHTML}
+                    <div class="post-actions">
+                        <button class="action-btn ${isLiked ? 'liked' : ''}" onclick="likePost(${post.id})">
+                            ❤️ ${post.likes} J'aime
+                        </button>
+                        <button class="action-btn" onclick="toggleComments(${post.id})">
+                            💬 ${post.comments.length} Commentaires
+                        </button>
+                        <button class="action-btn" onclick="sharePost(${post.id})">
+                            🔄 Partager
+                        </button>
+                    </div>
+                    <div id="comments-${post.id}" class="comments-section" style="display: none;">
+                        ${post.comments.map(comment => `
+                            <div class="comment">
+                                <div class="comment-author">${comment.author}</div>
+                                <div>${comment.content}</div>
+                            </div>
+                        `).join('')}
+                        <div style="margin-top: 15px;">
+                            <input type="text" placeholder="Ajouter un commentaire..."
+                                   onkeypress="addComment(event, ${post.id})"
+                                   style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Création d'une nouvelle publication
+        function createPost(event) {
+            event.preventDefault();
+            const content = document.getElementById('postContent').value;
+
+            if (content.trim() === '') return;
+
+            const newPost = {
+                id: posts.length + 1,
+                author: currentUser.fullName,
+                userType: currentUser.userType,
+                faculty: currentUser.faculty || 'Administration',
+                level: currentUser.level || 'admin',
+                profilePic: currentUser.profilePic,
+                content: content,
+                media: [...selectedPostMedia],
+                timestamp: new Date(),
+                likes: 0,
+                likedBy: [],
+                comments: []
+            };
+
+            posts.unshift(newPost);
+
+            // Réinitialiser le formulaire
+            document.getElementById('postContent').value = '';
+            document.getElementById('postMedia').value = '';
+            document.getElementById('mediaPreview').innerHTML = '';
+            selectedPostMedia = [];
+
+            loadPosts();
+
+            // Notification basée sur le type d'utilisateur
+            if (currentUser.userType === 'admin') {
+                showNotification('Publication administrative partagée! Tous les étudiants recevront une notification par email.', 'success');
+            } else {
+                showNotification('Publication créée avec succès!', 'success');
+            }
+        }
+
+        // Like d'une publication
+        function likePost(postId) {
+            const post = posts.find(p => p.id === postId);
+            if (post && currentUser) {
+                if (!post.likedBy) post.likedBy = [];
+
+                const userIndex = post.likedBy.indexOf(currentUser.id);
+                if (userIndex === -1) {
+                    // Ajouter le like
+                    post.likes++;
+                    post.likedBy.push(currentUser.id);
+                } else {
+                    // Retirer le like
+                    post.likes--;
+                    post.likedBy.splice(userIndex, 1);
+                }
+
+                loadPosts();
+            }
+        }
+
+        // Affichage/masquage des commentaires
+        function toggleComments(postId) {
+            const commentsSection = document.getElementById(`comments-${postId}`);
+            if (commentsSection) {
+                commentsSection.style.display =
+                    commentsSection.style.display === 'none' ? 'block' : 'none';
+            }
+        }
+
+        // Ajout d'un commentaire
+        function addComment(event, postId) {
+            if (event.key === 'Enter' && event.target.value.trim() !== '' && currentUser) {
+                const post = posts.find(p => p.id === postId);
+                if (post) {
+                    post.comments.push({
+                        author: currentUser.fullName,
+                        content: event.target.value.trim()
+                    });
+                    event.target.value = '';
+                    loadPosts();
+                    // Réouvrir la section des commentaires
+                    setTimeout(() => {
+                        const commentsSection = document.getElementById(`comments-${postId}`);
+                        if (commentsSection) {
+                            commentsSection.style.display = 'block';
+                        }
+                    }, 100);
+                }
+            }
+        }
+
+        // Partage d'une publication
+        function sharePost(postId) {
+            showNotification('Fonctionnalité de partage en cours de développement!', 'info');
+        }
+
+        // Modal pour affichage plein écran des médias
+        function openMediaModal(url, type) {
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.9);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 1000;
+                cursor: pointer;
+            `;
+
+            if (type === 'image') {
+                modal.innerHTML = `<img src="${url}" style="max-width: 90%; max-height: 90%; object-fit: contain;">`;
+            }
+
+            modal.onclick = () => document.body.removeChild(modal);
+            document.body.appendChild(modal);
+        }
+
+        // Affichage des notifications
+        function showNotification(message, type = 'info') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `notification show ${type}`;
+
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 4000);
+        }
+
+        // Déconnexion
+        function logout() {
+            currentUser = null;
+            selectedPostMedia = [];
+
+            document.getElementById('navButtons').innerHTML = `
+                <button class="btn" onclick="showSection('login')">Se connecter</button>
+                <button class="btn secondary" onclick="showSection('register')">S'inscrire</button>
+                <button class="btn" onclick="showSection('about')">À propos</button>
+            `;
+            showSection('about');
+            showNotification('Vous êtes maintenant déconnecté.', 'info');
+        }
+
+        // Utilitaire pour calculer le temps écoulé
+        function getTimeAgo(timestamp) {
+            const now = new Date();
+            const diff = now - new Date(timestamp);
+            const minutes = Math.floor(diff / 60000);
+            const hours = Math.floor(diff / 3600000);
+            const days = Math.floor(diff / 86400000);
+
+            if (minutes < 1) return 'à l\'instant';
+            if (minutes < 60) return `il y a ${minutes} min`;
+            if (hours < 24) return `il y a ${hours}h`;
+            return `il y a ${days}j`;
+        }
+    </script>
+</body>
+</html>
